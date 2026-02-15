@@ -1,0 +1,33 @@
+info:
+  application:
+    name: ${spring.application.name}
+    description: Very cool Spring Boot application
+    version: '@project.version@'
+    spring-cloud-version: '@spring-cloud.version@'
+    spring-boot-version: '@project.parent.version@'
+
+spring:
+  application.name: sb4-actuator-example
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
+
+server:
+  port: 8080
+
+management:
+  server:
+    port: 9090
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,loggers,threaddump,customStatus,maintenance
+
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
