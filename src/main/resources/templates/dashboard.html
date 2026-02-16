@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Application Ops Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Application Operations Dashboard</h2>
+
+    <!-- STATUS ROW -->
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card text-white"
+                 th:classappend="${health == 'UP'} ? 'bg-success' : 'bg-danger'">
+                <div class="card-body">
+                    <h6>Health</h6>
+                    <h4 th:text="${health}">UP</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h6>Heap Used</h6>
+                    <h4 th:text="${heapMB} + ' MB'">0 MB</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body">
+                    <h6>Live Threads</h6>
+                    <h4 th:text="${threads}">0</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h6>Uptime</h6>
+                    <h4 th:text="${uptime} + ' min'">0 min</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HTTP METRICS -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">HTTP Metrics</div>
+                <div class="card-body">
+                    <p>Total Requests:
+                        <strong th:text="${requests}">0</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAINTENANCE -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Maintenance Mode</div>
+                <div class="card-body">
+                    <p>Status:
+                        <strong th:text="${maintenance} ? 'ENABLED' : 'DISABLED'"></strong>
+                    </p>
+
+                    <form method="post" th:action="@{/dashboard/maintenance}">
+                        <input type="hidden" name="enabled"
+                               th:value="${!maintenance}"/>
+                        <button class="btn"
+                                th:classappend="${maintenance} ? 'btn-success' : 'btn-danger'">
+                            <span th:text="${maintenance} ? 'Disable' : 'Enable'"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    setTimeout(function () {
+        location.reload();
+    }, 5000);
+</script>
+
+</body>
+</html>

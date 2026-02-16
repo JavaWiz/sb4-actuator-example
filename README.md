@@ -159,6 +159,43 @@ Access metrics:
 ```
 
 ---
+## 📊 Dashboard
+
+This project includes a simple **Operations Dashboard** built using Spring Boot + Thymeleaf + Bootstrap.
+
+### What it does
+
+The dashboard provides a readable UI over Spring Boot Actuator metrics instead of raw JSON.
+
+It displays:
+- Application health status
+- JVM heap memory usage (MB)
+- Live thread count
+- Application uptime
+- Total HTTP request count
+
+The page auto-refreshes periodically to show near real-time data.
+
+---
+
+### How it works
+
+Controller → Service → Actuator endpoints → Thymeleaf UI
+
+The service fetches metrics from `/actuator/*` and passes them to the view layer for rendering.
+
+---
+
+### How to Access
+
+1. Start the application
+2. Open in browser:
+
+```
+http://localhost:8080/dashboard
+```
+
+---
 
 ## 📡 Prometheus Integration
 
@@ -242,6 +279,7 @@ http://localhost:9090/actuator
 ```
 
 ---
+
 
 ## 🐳 Docker (Optional)
 
