@@ -54,39 +54,84 @@
 
     <!-- HTTP METRICS -->
     <div class="row mb-4">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">HTTP Metrics</div>
+
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
                 <div class="card-body">
-                    <p>Total Requests:
-                        <strong th:text="${requests}">0</strong>
-                    </p>
+                    <h6>Total Requests</h6>
+                    <h4 th:text="${requests}">0</h4>
                 </div>
             </div>
         </div>
 
-        <!-- MAINTENANCE -->
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">Maintenance Mode</div>
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white">
                 <div class="card-body">
-                    <p>Status:
-                        <strong th:text="${maintenance} ? 'ENABLED' : 'DISABLED'"></strong>
-                    </p>
+                    <h6>P95 Latency (ms)</h6>
+                    <h4 th:text="${p95}">0</h4>
+                </div>
+            </div>
+        </div>
 
-                    <form method="post" th:action="@{/dashboard/maintenance}">
-                        <input type="hidden" name="enabled"
-                               th:value="${!maintenance}"/>
-                        <button class="btn"
-                                th:classappend="${maintenance} ? 'btn-success' : 'btn-danger'">
-                            <span th:text="${maintenance} ? 'Disable' : 'Enable'"></span>
-                        </button>
-                    </form>
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h6>P99 Latency (ms)</h6>
+                    <h4 th:text="${p99}">0</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white"
+                 th:classappend="${errorRate < 1} ? 'bg-success' : (${errorRate < 5} ? 'bg-warning' : 'bg-danger')">
+                <div class="card-body">
+                    <h6>Error Rate (%)</h6>
+                    <h4 th:text="${errorRate}">0</h4>
                 </div>
             </div>
         </div>
     </div>
 
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Dynamic Log Level</div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/dashboard/log-level}">
+                        <div class="mb-2">
+                            <input type="text" name="logger"
+                                   class="form-control"
+                                   placeholder="com.javawiz"/>
+                        </div>
+                        <div class="mb-2">
+                            <select name="level" class="form-select">
+                                <option>TRACE</option>
+                                <option>DEBUG</option>
+                                <option selected>INFO</option>
+                                <option>WARN</option>
+                                <option>ERROR</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Update Level</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Thread Dump</div>
+                <div class="card-body">
+                    <a href="http://localhost:9090/actuator/threaddump"
+                       target="_blank"
+                       class="btn btn-outline-dark">
+                        View Thread Dump
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>

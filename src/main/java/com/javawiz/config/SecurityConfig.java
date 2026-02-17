@@ -21,7 +21,11 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth
+        http
+                //Disable CSRF for Actuator endpoints so POST works
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers(EndpointRequest.toAnyEndpoint())
+                ).authorizeHttpRequests(auth -> auth
                         .requestMatchers("/dashboard/**").permitAll()   // allow dashboard
                         .requestMatchers(EndpointRequest.to("health")).permitAll()
                         .requestMatchers(EndpointRequest.toAnyEndpoint()).hasRole("ADMIN")

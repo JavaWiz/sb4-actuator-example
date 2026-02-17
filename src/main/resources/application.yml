@@ -6,6 +6,14 @@ info:
     spring-cloud-version: '@spring-cloud.version@'
     spring-boot-version: '@project.parent.version@'
 
+logging:
+  level:
+    # Suppress noisy logs from Tomcat about client disconnections
+    org.apache.coyote.http11.Http11Processor: WARN
+    org.apache.coyote.AbstractProcessor: WARN
+    # Your application logs
+    com.javawiz: INFO
+
 spring:
   application.name: sb4-actuator-example
   security:
@@ -16,6 +24,14 @@ spring:
 
 server:
   port: 8080
+  tomcat:
+    # Socket timeout - how long to wait for data from client before closing connection
+    connection-timeout: 60000
+    # Keep-alive timeout
+    keep-alive-timeout: 60000
+    # Maximum time to wait for a request to complete
+    socket:
+      wait_time: 120000
 
 management:
   server:
@@ -24,10 +40,15 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,prometheus,loggers,threaddump,customStatus,maintenance
+        include: health,info,metrics,prometheus,loggers,threaddump,customStatus
 
   endpoint:
     health:
       show-details: always
       probes:
         enabled: true
+
+  metrics:
+    distribution:
+      percentiles:
+        http.server.requests: 0.95,0.99
